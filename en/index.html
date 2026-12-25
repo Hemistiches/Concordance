@@ -187,7 +187,6 @@ h1,h2,h3,h4{margin:0;font-weight:300;line-height:1.1;letter-spacing:-0.01em;text
 .keep .actions{margin-top:14px}
 .print-only{display:none}
 @media print{
-  @page{margin:16mm 14mm}
   :root{background:#fff}
   body{background:#fff;color:#000;font-size:11pt}
   body::before,.skip,.top,.drawer,.contact,.hero,.cesure-s,.fonction-s,.formules-s,.conviction,.cadre-s,#test .sec-head,.no-print,.dnav,.contactbox button,.contactbox a{display:none!important}
@@ -585,6 +584,63 @@ h1,h2,.hero .slogan,.drawer nav a,.axes .num{font-weight:200}
   .halves > :first-child{padding-right:clamp(20px,3vw,32px)}
   .halves > :last-child{padding-left:clamp(20px,3vw,32px)}
 }
+/* Rapport A4 : les compteurs de marge sont facultatifs selon le navigateur. */
+@media print{
+  @page{
+    size:A4 portrait;
+    margin:16mm 14mm;
+    @bottom-left{content:"Hémistiches   /   Concordance";font:9pt sans-serif;color:#555}
+    @bottom-right{content:counter(page) "  /  " counter(pages);font:9pt sans-serif;color:#555}
+  }
+  #test .diagbox{margin:0;padding:0;width:100%;max-width:none;line-height:1.47;font-size:11.5pt;font-variant-ligatures:none}
+  #test .diagbox p{max-width:none;orphans:3;widows:3}
+  #test .print-head{align-items:center;margin:0 0 7pt;padding-bottom:8pt;border-bottom:1pt solid #141414;font-size:10pt}
+  #test .ph-logo{gap:0}
+  #test .ph-logo img{height:15pt}
+  #test .ph-logo i{margin:0 10pt;height:15pt;border-color:#aaa}
+  #test .ph-logo span{font-size:13pt;font-weight:600}
+  #test .print-card{width:100%;border:0;border-bottom:.6pt solid #aaa;padding:3pt 0 9pt;margin:0 0 13pt;line-height:1.32}
+  #test .print-card .nm{font-size:12pt;font-weight:600}
+  #test .print-card .co,#test .print-card .rl{font-size:10pt;line-height:1.47}
+  #test .print-card .co{padding-left:12pt;white-space:nowrap}
+  #test .print-card.end{border-top:1pt solid #222;border-bottom:0;margin:13pt 0 0;padding:9pt 0 0}
+  #test .report-head{break-inside:avoid;padding:0 0 12pt}
+  #test .report-head h3{font-size:21pt;line-height:1.15;margin:3pt 0 0;font-weight:500;max-width:none}
+  #test .report-head .price{font-size:12pt;margin-top:5pt}
+  #test .report-head .meta{font-size:10pt;margin-top:12pt!important}
+  #test .levels{display:table;table-layout:fixed;width:100%;max-width:none;margin-top:8pt}
+  #test .lv{display:table-cell;vertical-align:top;padding-right:14pt}
+  #test .lv:last-child{padding-right:0}
+  #test .lv b,#test .lv p{font-size:10pt;line-height:1.4}
+  #test .lv span{font-size:15pt;font-weight:500}
+  #test .lv p,#test .meter{margin-top:8pt}
+  #test .meter i{height:3pt}
+  #test .rsec.coverage{page-break-inside:avoid;break-inside:avoid}
+  #test .rsec.proposal{page-break-inside:avoid;break-inside:avoid}
+  #test .rsec.coverage+.proposal{break-inside:auto;page-break-inside:auto}
+  #test .rsec{margin-top:18pt}
+  #test .rsec h4{font-size:16pt;font-weight:600;margin:0;line-height:1.25}
+  #test .rsec h4,#test .rsec h4+.compl,#test .parcours li>b,#test .parcours .pr,#test .personal h5{page-break-after:avoid;break-after:avoid}
+  #test .prio,#test .dates,#test .parcours{display:block;margin:6pt 0 0;padding:0;border:0}
+  #test .prio li,#test .dates li,#test .parcours li{display:block;padding:10pt 0;border:0;border-top:.5pt solid #aaa}
+  #test .prio li,#test .dates li,#test .budget,#test .print-card,#test .notice,#test .sources,#test .reco-warn{page-break-inside:avoid;break-inside:avoid}
+  #test .parcours li{break-inside:auto}
+  #test .prio b,#test .dates b,#test .parcours li>b{display:block;font-size:12pt;font-weight:600}
+  #test .prio .kind{font-size:9.5pt;letter-spacing:.04em}
+  #test .parcours .pr{display:block;font-size:12pt;color:#111;font-weight:600;margin:2pt 0 4pt}
+  #test .diagbox .compl,#test .diagbox li p,#test .reco-warn{font-size:11.5pt;line-height:1.47;margin-top:8pt}
+  #test .diagbox li .hyp{font-size:10.75pt;color:#444}
+  #test .budget.separate{page-break-before:always;break-before:page;margin-top:0}
+  #test .budget{border:.8pt solid #333;margin-top:16pt;padding:13pt 15pt}
+  #test .budget h5{font-size:12pt;font-weight:600}
+  #test .budget dl{display:block;margin-top:5pt}
+  #test .budget dt,#test .budget dd{font-size:11.5pt}
+  #test .budget dd{font-weight:600;padding-left:9pt;white-space:normal;text-align:right}
+  #test .budget p,#test .notice,#test .sources{font-size:10pt;line-height:1.35;color:#444;margin-top:7pt}
+  #test .diagbox .online-anchor{display:none!important}
+  #test .diagbox .paper-anchor{display:inline!important;text-decoration:underline;text-underline-offset:2pt}
+}
+.paper-anchor{display:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LegalService", "name": "Concordance, by Hémistiches", "url": "https://concordance.hemistiches.com/en/", "inLanguage": "en", "description": "Concordance, by Hémistiches: the legal test for medical devices, borderline and combination products (MDR, IVDR, AI, contracts, liability). A few minutes, an instant result.", "provider": {"@type": "Attorney", "name": "François Césure", "url": "https://www.hemistiches.com", "address": {"@type": "PostalAddress", "streetAddress": "33, avenue Mac-Mahon", "postalCode": "75017", "addressLocality": "Paris", "addressCountry": "FR"}, "telephone": "+33647888025", "email": "francois.cesure@hemistiches.com"}, "parentOrganization": {"@type": "LegalService", "name": "Hémistiches", "url": "https://www.hemistiches.com/"}, "areaServed": "FR"}</script>
 </head>
@@ -1947,10 +2003,10 @@ function report(r){
 
   if(r.assur.asked){
     var ks = r.assur.keys.length ? r.assur.keys : ["ok"];
-    html += '<div class="rsec"><h4>'+esc(ASSUR_TITLE)+'</h4><ul class="prio">'+ks.map(function(k){ return '<li class="'+(k==="ok"?'good':'gap')+'"><span class="kind">'+esc(k==="ok"?"Finding":"Point of attention")+'</span><b>'+esc(AP[k][0])+'</b><p>'+esc(AP[k][1])+'</p></li>'; }).join("")+'</ul><p class="compl">'+esc(r.assur.keys.length ? ASSUR_SPLIT : px(ASSUR_SPLIT_OK))+'</p><p class="compl">'+(r.assur.agenda ? linkOn(esc(ASSUR_AGENDA), ONLYNNOV_AGENDA) : linkOn(esc(ASSUR_PARTNER), ONLYNNOV_SITE))+'</p><p class="compl">'+esc(ASSUR_INDEP)+'</p></div>';
+    html += '<div class="rsec coverage"><h4>'+esc(ASSUR_TITLE)+'</h4><ul class="prio">'+ks.map(function(k){ return '<li class="'+(k==="ok"?'good':'gap')+'"><span class="kind">'+esc(k==="ok"?"Finding":"Point of attention")+'</span><b>'+esc(AP[k][0])+'</b><p>'+esc(AP[k][1])+'</p></li>'; }).join("")+'</ul><p class="compl">'+esc(r.assur.keys.length ? ASSUR_SPLIT : px(ASSUR_SPLIT_OK))+'</p><p class="compl">'+(r.assur.agenda ? linkOn(esc(ASSUR_AGENDA), ONLYNNOV_AGENDA) : linkOn(esc(ASSUR_PARTNER), ONLYNNOV_SITE))+'</p><p class="compl">'+esc(ASSUR_INDEP)+'</p></div>';
   }
 
-  html += '<div class="rsec"><h4>What I propose</h4><p class="compl">'+esc(r.sansBesoinIdentifie ? "Your answers do not identify a need for an assignment. The services below are optional, if you would like a document review or ongoing support." : (M.length===1 ? "One assignment, at its own price." : "Separate assignments, each at its own price: you only engage those you need."))+'</p><ol class="parcours">'+
+  html += '<div class="rsec proposal"><h4>What I propose</h4><p class="compl">'+esc(r.sansBesoinIdentifie ? "Your answers do not identify a need for an assignment. The services below are optional, if you would like a document review or ongoing support." : (M.length===1 ? "One assignment, at its own price." : "Separate assignments, each at its own price: you only engage those you need."))+'</p><ol class="parcours">'+
     M.map(function(k){ var O = offer(k, r); return '<li><b>'+esc(O[0])+'</b><span class="pr">'+esc(prixCourt(k, r))+'</span><p>'+esc(O[1])+'</p><p class="hyp">'+esc(O[2])+'</p></li>'; }).join("")+'</ol>';
   html += '<p class="compl">'+esc("If we agree, a signed fee agreement sets the scope and its exclusions, the number of meetings and the firm price, confirmed after scoping; nothing extra without your prior agreement. It is preceded by a conflict-of-interest check.")+'</p>';
   if(M.indexOf("consultation")<0 && M.indexOf("autorite")<0) html += '<p class="compl">'+esc(px("If you would rather start by talking it through: orientation consultation, {c} excl. VAT, deducted from a package engaged within thirty days. It remains optional."))+'</p>';
@@ -1964,7 +2020,7 @@ function report(r){
   if(!r.sansBesoinIdentifie){
   var init = 0, mens = 0, devis = false;
   M.forEach(function(k){ if(k==="suivi") mens = V.s1; else { var p = prixEntree(k, r); if(p) init += p; else devis = true; } });
-  html += '<div class="budget"><h5>'+esc("Order of magnitude, to be confirmed")+'</h5><dl>'+
+  html += '<div class="budget'+(r.f.ia ? ' separate' : '')+'"><h5>'+esc("Order of magnitude, to be confirmed")+'</h5><dl>'+
     (init ? '<div><dt>'+esc(M.length>1?"One-off assignments, from":"Assignment, from")+'</dt><dd>'+esc(eur(init))+' excl. VAT</dd></div>' : '')+
     (devis ? '<div><dt>'+esc("Assignments on quotation")+'</dt><dd>'+esc("On quotation")+'</dd></div>' : '')+
     (mens ? '<div><dt>'+esc("Regulatory follow-up, per month, from")+'</dt><dd>'+esc(eur(mens))+' excl. VAT</dd></div>' : '')+
