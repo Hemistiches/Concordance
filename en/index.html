@@ -1500,7 +1500,7 @@ function compute(){
   if(v.nature==="combine") add(1,2,"combine");
   if(v.nature==="medic") add(0,0,"medicInfo");
   if(v.nature==="cosmetique") add(0,1,"cosmRP");
-  if(v.f_statut==="usage" || v.f_statut==="nsp") add(2,3,"statutNon");
+  if(v.nature==="app" || v.nature==="nsp" || v.f_statut==="usage" || v.f_statut==="nsp") add(2,3,"statutNon");
   if(v.f_alleg==="maladie" && v.nature!=="medic") add(3,3,"allegTherap");
   if(v.f_alleg==="bienetre" && v.nature==="complement") add(1,2,"allegSante");
   if(v.f_alleg==="nsp") add(1,2,"allegNsp");
@@ -1617,6 +1617,11 @@ function compute(){
   return {lcomplex:lcomplex, v:v, f:f, lvl:lvl, sansBesoinIdentifie:tot===0 && ak.length===0, level:LEVELS[lvl], cand:cand, main:main, second:second, assur:{asked:v.assur_opt==="oui", keys:ak, agenda:v.assur_opt==="oui" && (v.a_rc==="dm" || v.a_rc==="gen") && ak.indexOf("montant")<0}, complex:complex, dcomplex:dcomplex, acomplex:acomplex, regimes:regimes(v), prios:prios(f, v), tech:TECH.filter(function(k){ return f[k]; }), dates:dates(f, v)};
 }
 
+function statusPoint(v){
+  if((v.nature==="app" || v.nature==="nsp") && (v.f_statut==="ecrit" || v.f_statut==="autorite"))
+    return ["Classification needs clarification","You reported uncertainty about the product’s status despite a written assessment or discussions with the authority. Check whether the conclusions cover the current version and intended use. If the status is confirmed, select the product category at the start of the test."];
+  return P.statutNon;
+}
 var P = {
   respModif:["Modification of the product in the chain","For products placed on the market from 9 December 2026, whoever substantially modifies a product outside the manufacturer's control is liable as a manufacturer (Directive (EU) 2024/2853). The contract must say who may modify what, and who is liable for it."],
   respLog:["Software and updates entrusted to a third party","Software and its updates fall within the product liability regime (Directive (EU) 2024/2853). If a third party provides them, your contracts must set out timelines, security fixes and recourse."],
@@ -1746,14 +1751,17 @@ function optHTML(key, o){
 
 function render(){
   var list = cur(), key = list[idx], q = Q[key];
-  var total = A.role && A.role!=="autre" ? list.length : 10;
+  var role = isShort() ? A.frole : A.role;
+  var known = !!role && role!=="autre";
+  var total = known ? list.length : (isShort() ? 7 : 10);
   var bars = ""; for(var i=0;i<total;i++) bars += '<i class="'+(i<=idx?'on':'')+'"></i>';
   var hint = val(q.hint);
+  if(key==="f_statut" && (A.nature==="app" || A.nature==="nsp")) hint = "You indicated uncertainty about the product’s status. If it has been resolved, go back to the first question and select the confirmed category. Otherwise, indicate what you have done so far.";
   var html = '<div class="progress" aria-hidden="true">'+bars+'</div>'+
-    '<div class="qmeta"><span>'+esc(q.kicker)+'</span><span>'+(A.role && A.role!=="autre" ? (idx+1)+' / '+total : "1")+'</span></div>'+
+    '<div class="qmeta"><span>'+esc(q.kicker)+'</span><span>'+(known ? (idx+1)+' / '+total : String(idx+1))+'</span></div>'+
     '<h3 class="qtitle" id="qt" tabindex="-1">'+esc(q.title)+'</h3>'+(hint?'<p class="qhint">'+linkOn(esc(hint))+'</p>':'');
   html += '<div class="qgroup"><div class="opts" role="radiogroup" aria-labelledby="qt">'+val(q.opts).map(function(o){ return optHTML(key, o); }).join("")+'</div></div>';
-  var last = idx===list.length-1 && !!A.role && A.role!=="autre";
+  var last = idx===list.length-1 && known;
   html += '<div class="dnav"><button type="button" class="linkbtn" id="prev">Back</button><button type="button" class="btn btn-ink" id="next"'+(answered(key)?'':' disabled')+'>'+(last?'See my result':'Next')+'</button></div>';
   box.innerHTML = html;
   box.querySelectorAll(".opt").forEach(function(b){ b.onclick = function(){ pick(b.getAttribute("data-g"), b.getAttribute("data-v")); }; });
@@ -1989,7 +1997,7 @@ function report(r){
   html += '<div class="rsec"><h4>Your points of attention</h4><ul class="prio">';
   if(!r.prios.length && r.assur.keys.length) html += '<li class="good"><span class="kind">Finding</span><b>'+esc("No critical point declared on product compliance")+'</b><p>'+esc("Your answers, which have not been verified, do not reveal any immediate difficulty with the product itself. Your financial coverage, however, raises the points below.")+'</p></li>';
   else if(!r.prios.length) html += '<li class="good"><span class="kind">Finding</span><b>'+esc("No critical point declared")+'</b><p>'+esc("Your answers, which have not been verified, do not reveal any immediate difficulty. They do not rule out a question of qualification, deadlines or documentation updates: the rules keep changing, as the reform under way confirms.")+'</p></li>';
-  r.prios.forEach(function(k){ var kd = kindOf(k, r.v); html += '<li class="'+(kd==="Point of method"?'info':'gap')+'"><span class="kind">'+esc(kd)+'</span><b>'+esc(P[k][0])+'</b><p>'+esc(P[k][1])+'</p></li>'; });
+  r.prios.forEach(function(k){ var kd = kindOf(k, r.v), point = k==="statutNon" ? statusPoint(r.v) : P[k]; html += '<li class="'+(kd==="Point of method"?'info':'gap')+'"><span class="kind">'+esc(kd)+'</span><b>'+esc(point[0])+'</b><p>'+esc(point[1])+'</p></li>'; });
   html += '<li class="info"><span class="kind">Point of method</span><b>'+esc("What this result does not do")+'</b><p>'+esc("It does not establish the qualification or the class of your product: these depend on the intended purpose claimed, the claims made and the clinical data, which closed answers cannot assess. It sets out the questions your situation raises, not their answers.")+'</p></li>';
   html += '</ul></div>';
 
